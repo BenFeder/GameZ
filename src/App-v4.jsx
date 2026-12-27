@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CyberBall from './components/CyberBall';
 import CosmoKillers from './components/CosmoKillers';
+import PacGentleman from './components/PacGentleman';
 
 const GAMES_CATALOG = [
   {
@@ -18,11 +19,11 @@ const GAMES_CATALOG = [
     playable: true,
   },
   {
-    id: 'snake',
-    title: 'NEON VIPER',
+    id: 'pacgentleman',
+    title: 'PAC GENTLEMAN',
     genre: 'ARCADE MAZE',
-    description: 'Collect power pellets and grow your cyber-serpent without crashing.',
-    playable: false,
+    description: 'Don your top hat, clear multi-stage mazes, and outsmart dapper phantoms.',
+    playable: true,
   },
 ];
 
@@ -87,6 +88,7 @@ export default function App() {
 
           {activeGame === 'cyberball' && <CyberBall />}
           {activeGame === 'cosmokillers' && <CosmoKillers />}
+          {activeGame === 'pacgentleman' && <PacGentleman />}
         </main>
       )}
     </div>
