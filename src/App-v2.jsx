@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import PongGame from './components/PongGame';
+import CyberBall from './components/CyberBall';
 
 const GAMES_CATALOG = [
   {
-    id: 'pong',
-    title: 'CYBER PONG',
+    id: 'cyberball',
+    title: 'CYBER BALL',
     genre: '1972 CLASSIC',
     description: 'Deflect the plasma ball past the CPU paddle in a 5-point showdown.',
     playable: true,
@@ -72,7 +72,7 @@ export default function App() {
         <main className="cabinet-wrapper">
           <div className="cabinet-top-bar">
             <span style={{ color: '#ffe600', fontSize: '1.1rem' }}>
-              NOW PLAYING: CYBER PONG
+              NOW PLAYING: CYBER BALL
             </span>
             <button
               className="retro-btn secondary"
@@ -82,7 +82,7 @@ export default function App() {
             </button>
           </div>
 
-          {activeGame === 'pong' && <PongGame />}
+          {activeGame === 'cyberball' && <CyberBall />}
         </main>
       )}
     </div>
