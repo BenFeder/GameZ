@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import CyberBall from './components/CyberBall';
+import CosmoKillers from './components/CosmoKillers';
 
 const GAMES_CATALOG = [
   {
@@ -10,11 +11,11 @@ const GAMES_CATALOG = [
     playable: true,
   },
   {
-    id: 'invaders',
-    title: 'ASTRO INVADERS',
+    id: 'cosmokillers',
+    title: 'COSMO KILLERS',
     genre: 'SPACE SHOOTER',
     description: 'Blast descending alien waves before they breach your planetary shield.',
-    playable: false,
+    playable: true,
   },
   {
     id: 'snake',
@@ -27,6 +28,8 @@ const GAMES_CATALOG = [
 
 export default function App() {
   const [activeGame, setActiveGame] = useState(null);
+
+  const currentGameObj = GAMES_CATALOG.find((g) => g.id === activeGame);
 
   return (
     <div className="app-container">
@@ -72,7 +75,7 @@ export default function App() {
         <main className="cabinet-wrapper">
           <div className="cabinet-top-bar">
             <span style={{ color: '#ffe600', fontSize: '1.1rem' }}>
-              NOW PLAYING: CYBER BALL
+              NOW PLAYING: {currentGameObj ? currentGameObj.title : ''}
             </span>
             <button
               className="retro-btn secondary"
@@ -83,6 +86,7 @@ export default function App() {
           </div>
 
           {activeGame === 'cyberball' && <CyberBall />}
+          {activeGame === 'cosmokillers' && <CosmoKillers />}
         </main>
       )}
     </div>
